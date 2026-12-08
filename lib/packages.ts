@@ -119,7 +119,6 @@ export const customQuoteItems = [
   { title: 'Android & iOS apps', detail: 'Custom quote' },
   { title: 'Email marketing', detail: 'Custom quote' },
   { title: 'Custom website SEO', detail: 'Custom quote' },
-  { title: 'Always included', detail: 'Nothing goes live without your approval' },
 ];
 
 const round2 = (n: number) => Math.round(n * 100) / 100;

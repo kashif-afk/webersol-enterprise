@@ -240,7 +240,7 @@ export const PackagesPageClient = () => {
             })}
           </div>
 
-          <div className="mt-8 grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid gap-3 grid-cols-1 sm:grid-cols-3">
             {customQuoteItems.map((q) => (
               <div key={q.title} className="rounded-xl bg-abyss border border-slate-800 px-4 py-3">
                 <p className="font-semibold">{q.title}</p>
