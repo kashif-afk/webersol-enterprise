@@ -8,6 +8,9 @@ import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { noFlashThemeScript } from "@/lib/theme";
 import { siteJsonLd } from "@/lib/structuredData";
 
+const CF_BEACON_TOKEN =
+  process.env.NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN ?? "68bf3394602443fda02122a7ee7d3998";
+
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
@@ -159,15 +162,13 @@ export default function RootLayout({
 
         <ScrollToTopButton />
 
-        {/* Cloudflare Web Analytics — only rendered when a token is set at build time
-            (NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN in .env.production). */}
-        {process.env.NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN && (
-          <script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon={JSON.stringify({ token: process.env.NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN })}
-          />
-        )}
+        {/* Cloudflare Web Analytics — the token is public (it ships in the page HTML).
+            Override with NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN at build time if needed. */}
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
+        />
       </body>
     </html>
   );
