@@ -2,7 +2,7 @@
 
 import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
-import { Check, Minus, Copy, ArrowRight, Gift } from 'lucide-react';
+import { Check, Minus, ArrowRight, Gift } from 'lucide-react';
 import { Reveal } from './motion/Reveal';
 import {
   packages,
@@ -47,27 +47,6 @@ function priceNote(pkg: PricingPackage, months: BillingPeriod, offer: boolean): 
   };
 }
 
-function buildSummary(offer: boolean): string {
-  const social = packages.filter((p) => p.family === 'social');
-  const search = packages.find((p) => p.family === 'search')!;
-  const six = (p: PricingPackage) => {
-    const c = priceFor(p, 6, true);
-    return `${formatUsd(c.total)} for 6 months, ${formatUsd(c.perMonth)}/mo`;
-  };
-  return `Webersol packages (USD per month, ad budget paid by you directly to Meta or Google):
-
-Social media growth (Meta)
-- Starter $299: 1 campaign, 8 designed posts, ad account setup, AI replies on comments and inbox
-- Growth $499: 2 campaigns, 12 posts, 6 short videos from your footage, social automation
-- Pro $699: 3 campaigns, 16 posts, 8 short videos, automation across all Meta apps incl. WhatsApp Business, SEO-optimised pages
-
-Search & website (Google)
-- $650: Google Ads and PPC management, website build and launch, SEO, tracking and monthly reports
-
-${offer ? `Holiday offer (ends ${OFFER_END_LABEL}): pay 6 months in advance and get 30% off any plan (Starter ${six(social[0])}; Growth ${six(social[1])}; Pro ${six(social[2])}; Search & Website ${six(search)}). Starter is also 7% off when paid 3 months ahead (${formatUsd(priceFor(social[0], 3, true).total)} for 3 months).
-` : ''}Every design is shared for your approval before anything is posted. Apps, email marketing and custom website SEO are quoted separately.`;
-}
-
 export const PackagesPageClient = () => {
   const [family, setFamily] = useState<PackageFamily>('social');
   const [months, setMonths] = useState<BillingPeriod>(1);
@@ -75,9 +54,7 @@ export const PackagesPageClient = () => {
     social: 'growth',
     search: null,
   });
-  const [copied, setCopied] = useState('');
   const offer = useOfferActive();
-  const summary = buildSummary(offer);
 
   const visible = packages.filter((p) => p.family === family);
 
@@ -95,15 +72,6 @@ export const PackagesPageClient = () => {
     { full: 0, total: 0 },
   );
   const saved = Math.round((totals.full - totals.total) * 100) / 100;
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(summary);
-      setCopied('Copied.');
-    } catch {
-      setCopied('Copy blocked here. Select the text above instead.');
-    }
-  };
 
   const segBtn = (active: boolean) =>
     `px-4 min-h-[44px] rounded-lg text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-steelBright ${
@@ -359,30 +327,9 @@ export const PackagesPageClient = () => {
         </div>
       </section>
 
-      {/* Copyable summary */}
-      <section className="px-6 sm:px-8 lg:px-14 py-16">
-        <div className="max-w-7xl mx-auto rounded-2xl bg-surface border border-slate-800 p-6">
-          <h2 className="font-display text-2xl font-bold">Pricing summary</h2>
-          <p className="text-sm text-slate-400 mt-1">Plain text you can paste into an email or message.</p>
-          <pre className="mt-4 whitespace-pre-wrap rounded-xl bg-surfaceInset p-4 text-sm leading-relaxed text-slate-300 font-sans">
-            {summary}
-          </pre>
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={copy}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-amber hover:bg-amberBright text-onAccent font-semibold text-sm transition-colors"
-            >
-              <Copy className="w-4 h-4" aria-hidden="true" />
-              Copy summary
-            </button>
-            <span className="text-sm text-slate-400" role="status">{copied}</span>
-          </div>
-        </div>
-        <p className="max-w-7xl mx-auto mt-6 text-sm text-slate-500">
-          Prices in USD. Ad spend is paid by the client directly to Meta or Google.
-        </p>
-      </section>
+      <p className="px-6 sm:px-8 lg:px-14 pt-8 pb-16 max-w-7xl mx-auto text-sm text-slate-500">
+        Prices in USD. Ad spend is paid by the client directly to Meta or Google.
+      </p>
     </main>
   );
 };
