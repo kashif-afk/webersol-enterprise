@@ -36,6 +36,7 @@ export const Footer = () => {
           <h4 className="text-white font-semibold text-xs font-mono uppercase tracking-wider">Capabilities</h4>
           <ul className="space-y-2.5 text-sm">
             <li><Link href="/marketing" className="hover:text-steelBright transition-colors">Marketing Services</Link></li>
+            <li><Link href="/packages" className="hover:text-steelBright transition-colors">Packages &amp; Pricing</Link></li>
             <li><Link href="/services/ai-automation" className="hover:text-steelBright transition-colors">Generative AI Agents</Link></li>
             <li><Link href="/services/custom-engineering" className="hover:text-steelBright transition-colors">Cloud Architecture</Link></li>
             <li><Link href="/services/financial-erp" className="hover:text-steelBright transition-colors">Financial ERP Systems</Link></li>

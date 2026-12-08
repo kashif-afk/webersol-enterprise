@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { FloatingAIBot } from "@/components/FloatingAIBot";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { noFlashThemeScript } from "@/lib/theme";
+import { siteJsonLd } from "@/lib/structuredData";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -139,6 +140,7 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: noFlashThemeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }} />
       </head>
       <body
         suppressHydrationWarning
@@ -156,6 +158,16 @@ export default function RootLayout({
         <FloatingAIBot />
 
         <ScrollToTopButton />
+
+        {/* Cloudflare Web Analytics — only rendered when a token is set at build time
+            (NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN in .env.production). */}
+        {process.env.NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN && (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: process.env.NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN })}
+          />
+        )}
       </body>
     </html>
   );

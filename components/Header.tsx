@@ -65,6 +65,7 @@ export const Header = () => {
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
           <Link href="/about" className="hover:text-steelBright transition-colors">About Us</Link>
           <Link href="/marketing" className="hover:text-steelBright transition-colors">Marketing</Link>
+          <Link href="/packages" className="hover:text-steelBright transition-colors">Packages</Link>
           <Link href="/#services" className="hover:text-steelBright transition-colors">Services</Link>
           <Link href="/#estimator" className="hover:text-steelBright transition-colors flex items-center gap-1.5">
             <span>ROI Estimator</span>
@@ -120,6 +121,7 @@ export const Header = () => {
           >
             <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-steelBright font-medium py-1.5">About Us</Link>
             <Link href="/marketing" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-steelBright font-medium py-1.5">Marketing</Link>
+            <Link href="/packages" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-steelBright font-medium py-1.5">Packages</Link>
             <Link href="/#services" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-steelBright font-medium py-1.5">Services</Link>
             <Link href="/#estimator" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-steelBright font-medium py-1.5">ROI Estimator</Link>
             <Link href="/#case-studies" onClick={() => setMobileMenuOpen(false)} className="block text-slate-300 hover:text-steelBright font-medium py-1.5">Case Studies</Link>

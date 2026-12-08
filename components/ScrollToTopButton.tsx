@@ -29,15 +29,11 @@ export const ScrollToTopButton = () => {
       requestAnimationFrame(checkScroll);
     };
 
+    // Client-side route changes don't always fire a 'scroll' event even though
+    // the new page starts back at the top — re-check on mount and on navigation.
     checkScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  // Client-side route changes don't always fire a 'scroll' event even though
-  // the new page starts back at the top — re-check explicitly on navigation.
-  useEffect(() => {
-    setVisible(getScrollY() > SHOW_AFTER_PX);
   }, [pathname]);
 
   const handleClick = () => {

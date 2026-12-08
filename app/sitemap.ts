@@ -8,6 +8,7 @@ const BASE_URL = 'https://webersol.com';
 const STATIC_ROUTES = [
   '',
   '/marketing',
+  '/packages',
   '/blog',
   '/about',
   '/careers',

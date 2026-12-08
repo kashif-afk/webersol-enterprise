@@ -89,7 +89,7 @@ export const ChatWidget = ({ open, onClose, triggerRef }: ChatWidgetProps) => {
     if (el) {
       el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     } else {
-      window.location.href = `/#${sectionId}`;
+      window.location.assign(`/#${sectionId}`);
     }
   };
 
