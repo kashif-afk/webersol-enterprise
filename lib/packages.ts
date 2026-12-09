@@ -22,7 +22,7 @@ export interface PricingPackage {
 }
 
 /** Discount for paying 6 months in advance (Christmas & New Year offer). */
-export const SIX_MONTH_DISCOUNT = 0.3;
+export const SIX_MONTH_DISCOUNT = 0.2;
 
 /** Discount for paying 3 months in advance (Christmas & New Year offer, all plans). */
 export const THREE_MONTH_DISCOUNT = 0.1;
@@ -114,6 +114,16 @@ export const packages: PricingPackage[] = [
     ],
   },
 ];
+
+/** Which request-form item ids each plan covers (ids must exist in api/customRequest.js ALLOWED_ITEMS). */
+export const packageItemIds: Record<string, string[]> = {
+  starter: ['social-campaigns', 'designed-posts', 'tawlki-automation'],
+  growth: ['social-campaigns', 'designed-posts', 'short-videos', 'tawlki-automation'],
+  pro: ['social-campaigns', 'designed-posts', 'short-videos', 'tawlki-automation', 'meta-ads-management'],
+  search: ['google-ads-ppc', 'website-development', 'seo', 'landing-pages', 'analytics-reporting'],
+};
+
+export const CONTACT_EMAIL = 'info@webersol.com';
 
 export const customQuoteItems = [
   { title: 'Android & iOS apps', detail: 'Custom quote' },

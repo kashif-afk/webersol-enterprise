@@ -46,7 +46,10 @@ async function handleCustomRequest(req, res) {
   const email = clean(b.email, 255).toLowerCase();
   const phone = clean(b.phone, 64) || null;
   const company = clean(b.company, 255) || null;
-  const details = clean(b.details, 4000) || null;
+  // 'bundle' = the visitor built a bundle from the plan cards. That is a lead, not a payment, so no Tawlki account is created yet.
+  const isBundle = b.kind === 'bundle';
+  let details = clean(b.details, 3900) || null;
+  if (isBundle) details = `[BUNDLE REQUEST]\n${details || ''}`.trim();
   const months = [1, 3, 6].includes(Number(b.billingMonths)) ? Number(b.billingMonths) : null;
   const items = Array.isArray(b.items) ? [...new Set(b.items.filter((i) => ALLOWED_ITEMS.has(i)))] : [];
 
@@ -60,13 +63,15 @@ async function handleCustomRequest(req, res) {
     return res.status(400).json({ ok: false, error: 'Please tick the box to let us share your details with Tawlki.' });
   }
 
+  if (wantsTawlki) details = `${details || ''}\n[Consent given to share details with Tawlki]`.trim();
+
   const [saved] = await pool.execute(
     `INSERT INTO custom_requests (full_name, email, phone, company, selected_items, details, preferred_billing_months)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
     [fullName, email, phone, company, JSON.stringify(items), details, months],
   );
 
-  if (wantsTawlki) {
+  if (wantsTawlki && !isBundle) {
     // Queue first (never lost), then try to deliver in the background. A Tawlki outage must not fail the visitor's request.
     const handoffId = await createHandoff({
       source: 'custom_request',

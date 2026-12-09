@@ -28,7 +28,17 @@ app.get('/health', async (_req, res) => {
   try {
     await pool.query('SELECT 1');
     res.json({ ok: true, db: 'up' });
-  } catch {
+  } catch (err) {
+    // Log the reason server-side only (never returned to the client, never includes the password).
+    console.error('Health check DB error:', err.code, err.message);
+    console.error('DB env seen:', {
+      DB_HOST: Boolean(process.env.DB_HOST),
+      DB_NAME: Boolean(process.env.DB_NAME),
+      DB_USER: Boolean(process.env.DB_USER),
+      DB_USER_length: (process.env.DB_USER || '').length,
+      DB_PASSWORD: Boolean(process.env.DB_PASSWORD),
+      db_like_names: Object.keys(process.env).filter((k) => /db|database|mysql/i.test(k)),
+    });
     res.status(500).json({ ok: false, db: 'down' });
   }
 });
