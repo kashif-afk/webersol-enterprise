@@ -4,6 +4,7 @@ import React, { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { Check, Minus, ArrowRight, Gift } from 'lucide-react';
 import { Reveal } from './motion/Reveal';
+import { CustomRequestForm } from './CustomRequestForm';
 import {
   packages,
   packageFamilies,
@@ -349,6 +350,8 @@ export const PackagesPageClient = () => {
           </div>
         </div>
       </section>
+
+      <CustomRequestForm />
 
       <p className="px-6 sm:px-8 lg:px-14 pt-8 pb-16 max-w-7xl mx-auto text-sm text-slate-500">
         Prices in USD. Ad spend is paid by the client directly to Meta or Google.

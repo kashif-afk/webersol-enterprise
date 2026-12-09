@@ -121,6 +121,38 @@ export const customQuoteItems = [
   { title: 'Custom website SEO', detail: 'Custom quote' },
 ];
 
+/** Items a visitor can pick on the customised-package request form. Keep ids in sync with api/customRequest.js. */
+export const customRequestItems: { group: string; items: { id: string; label: string }[] }[] = [
+  {
+    group: 'Social media (Meta)',
+    items: [
+      { id: 'social-campaigns', label: 'Marketing campaigns' },
+      { id: 'designed-posts', label: 'Designed posts' },
+      { id: 'short-videos', label: 'Short videos' },
+      { id: 'tawlki-automation', label: 'Tawlki AI replies & automation' },
+      { id: 'meta-ads-management', label: 'Meta ads management' },
+    ],
+  },
+  {
+    group: 'Search & website',
+    items: [
+      { id: 'google-ads-ppc', label: 'Google Ads & PPC' },
+      { id: 'website-development', label: 'Website development' },
+      { id: 'seo', label: 'SEO' },
+      { id: 'landing-pages', label: 'Landing pages' },
+      { id: 'analytics-reporting', label: 'Analytics & reporting' },
+    ],
+  },
+  {
+    group: 'Other',
+    items: [
+      { id: 'mobile-app', label: 'Android & iOS app' },
+      { id: 'email-marketing', label: 'Email marketing' },
+      { id: 'other', label: 'Something else (describe below)' },
+    ],
+  },
+];
+
 const round2 = (n: number) => Math.round(n * 100) / 100;
 
 export function discountFor(pkg: PricingPackage, months: BillingPeriod, offer = true): number {

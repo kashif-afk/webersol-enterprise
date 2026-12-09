@@ -1,0 +1,64 @@
+'use strict';
+const pool = require('./db');
+
+// Items a visitor can pick on the "customised package" form. Keep in sync with the site
+// (lib/packages.ts -> customRequestItems).
+const ALLOWED_ITEMS = new Set([
+  'social-campaigns',
+  'designed-posts',
+  'short-videos',
+  'tawlki-automation',
+  'meta-ads-management',
+  'google-ads-ppc',
+  'website-development',
+  'seo',
+  'landing-pages',
+  'analytics-reporting',
+  'mobile-app',
+  'email-marketing',
+  'other',
+]);
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
+
+// Very small in-memory rate limit: 5 submissions per IP per hour.
+const hits = new Map();
+function limited(ip) {
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < 3600_000);
+  if (recent.length >= 5) { hits.set(ip, recent); return true; }
+  recent.push(now);
+  hits.set(ip, recent);
+  return false;
+}
+
+async function handleCustomRequest(req, res) {
+  const b = req.body || {};
+
+  // Honeypot: real users never fill this hidden field.
+  if (clean(b.website_confirm, 100)) return res.status(200).json({ ok: true });
+
+  if (limited(req.ip)) return res.status(429).json({ ok: false, error: 'Too many requests. Please try again later.' });
+
+  const fullName = clean(b.fullName, 255);
+  const email = clean(b.email, 255).toLowerCase();
+  const phone = clean(b.phone, 64) || null;
+  const company = clean(b.company, 255) || null;
+  const details = clean(b.details, 4000) || null;
+  const months = [1, 3, 6].includes(Number(b.billingMonths)) ? Number(b.billingMonths) : null;
+  const items = Array.isArray(b.items) ? [...new Set(b.items.filter((i) => ALLOWED_ITEMS.has(i)))] : [];
+
+  if (!fullName) return res.status(400).json({ ok: false, error: 'Please enter your name.' });
+  if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: 'Please enter a valid email.' });
+  if (!items.length && !details) return res.status(400).json({ ok: false, error: 'Pick at least one item or describe what you need.' });
+
+  await pool.execute(
+    `INSERT INTO custom_requests (full_name, email, phone, company, selected_items, details, preferred_billing_months)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    [fullName, email, phone, company, JSON.stringify(items), details, months],
+  );
+  res.status(201).json({ ok: true });
+}
+
+module.exports = { handleCustomRequest };

@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "api/**", // standalone Node backend (CommonJS), not part of the Next app
   ]),
 ]);
 

@@ -166,6 +166,7 @@ export default function RootLayout({
             Override with NEXT_PUBLIC_CLOUDFLARE_BEACON_TOKEN at build time if needed. */}
         <script
           type="module"
+          async
           src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon={JSON.stringify({ token: CF_BEACON_TOKEN })}
         />

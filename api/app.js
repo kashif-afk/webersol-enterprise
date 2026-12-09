@@ -1,0 +1,45 @@
+'use strict';
+const express = require('express');
+const pool = require('./db');
+const { handleCustomRequest } = require('./customRequest');
+
+const app = express();
+app.set('trust proxy', true);
+app.disable('x-powered-by');
+app.use(express.json({ limit: '50kb' }));
+
+const allowed = (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+
+// CORS: only the Webersol site may call this API from a browser.
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && allowed.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+  }
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
+app.get('/health', async (_req, res) => {
+  try {
+    await pool.query('SELECT 1');
+    res.json({ ok: true, db: 'up' });
+  } catch {
+    res.status(500).json({ ok: false, db: 'down' });
+  }
+});
+
+const wrap = (fn) => (req, res) =>
+  fn(req, res).catch((err) => {
+    console.error(err);
+    res.status(500).json({ ok: false, error: 'Something went wrong. Please try again.' });
+  });
+
+app.post('/custom-request', wrap(handleCustomRequest));
+
+app.use((_req, res) => res.status(404).json({ ok: false, error: 'Not found' }));
+
+app.listen(process.env.PORT || 3001);

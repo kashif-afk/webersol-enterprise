@@ -1,0 +1,16 @@
+{
+  "name": "webersol-api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Webersol backend: custom package requests, Paddle checkout/webhooks, Tawlki provisioning",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --env-file=.env app.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}
