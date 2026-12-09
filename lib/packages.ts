@@ -16,8 +16,6 @@ export interface PricingPackage {
   tagline: string;
   /** Monthly price in USD. */
   monthly: number;
-  /** Discount applied when billed 3 months in advance (only some plans). */
-  discount3?: number;
   badge?: string;
   popular?: boolean;
   features: PackageFeature[];
@@ -25,6 +23,9 @@ export interface PricingPackage {
 
 /** Discount for paying 6 months in advance (Christmas & New Year offer). */
 export const SIX_MONTH_DISCOUNT = 0.3;
+
+/** Discount for paying 3 months in advance (Christmas & New Year offer, all plans). */
+export const THREE_MONTH_DISCOUNT = 0.1;
 
 /** The offer runs through the end of this day (local time). */
 export const OFFER_END_DATE = '2027-01-20';
@@ -47,7 +48,6 @@ export const packages: PricingPackage[] = [
     name: 'Starter',
     tagline: '1 marketing campaign',
     monthly: 299,
-    discount3: 0.07,
     features: [
       { text: '1 active marketing campaign' },
       { text: '8 designed posts a month' },
@@ -126,7 +126,7 @@ const round2 = (n: number) => Math.round(n * 100) / 100;
 export function discountFor(pkg: PricingPackage, months: BillingPeriod, offer = true): number {
   if (!offer) return 0;
   if (months === 6) return SIX_MONTH_DISCOUNT;
-  if (months === 3 && pkg.discount3) return pkg.discount3;
+  if (months === 3) return THREE_MONTH_DISCOUNT;
   return 0;
 }
 

@@ -19,7 +19,7 @@ import {
 
 const BILLING: { months: BillingPeriod; label: string; hint?: string }[] = [
   { months: 1, label: 'Monthly' },
-  { months: 3, label: '3 months' },
+  { months: 3, label: '3 months', hint: '10% off' },
   { months: 6, label: '6 months', hint: '30% off' },
 ];
 
@@ -30,15 +30,13 @@ const useOfferActive = () =>
   useSyncExternalStore(subscribeNoop, () => isOfferActive(), () => true);
 
 function priceNote(pkg: PricingPackage, months: BillingPeriod, offer: boolean): { save: string; detail: string } {
-  if (months === 1) return { save: '', detail: offer ? 'Billed monthly. Pay 6 months ahead for 30% off.' : 'Billed monthly.' };
+  if (months === 1) return { save: '', detail: offer ? 'Billed monthly. Pay 3 months ahead for 10% off, or 6 months for 30% off.' : 'Billed monthly.' };
   const p = priceFor(pkg, months, offer);
   const sum = `${formatUsd(pkg.monthly)} × ${months} months = ${formatUsd(p.full)}`;
   if (!p.discount) {
     return {
-      save: offer ? 'No discount at 3 months on this plan' : '',
-      detail: offer
-        ? `${sum}. The 3-month 7% offer is Starter only; choose 6 months for 30% off.`
-        : `${sum} paid upfront (${formatUsd(p.perMonth)} a month)`,
+      save: '',
+      detail: `${sum} paid upfront (${formatUsd(p.perMonth)} a month)`,
     };
   }
   return {
@@ -94,7 +92,7 @@ export const PackagesPageClient = () => {
                 <Gift className="w-4 h-4" aria-hidden="true" />
                 <span>Christmas &amp; New Year offer</span>
                 <span className="font-normal text-slate-300">
-                  Pay 6 months in advance, get 30% off every plan. Ends {OFFER_END_LABEL}.
+                  Pay 3 months upfront for 10% off, or 6 months for 30% off, on every plan. Ends {OFFER_END_LABEL}.
                 </span>
               </div>
             )}
@@ -195,6 +193,31 @@ export const PackagesPageClient = () => {
                     {c.discount > 0 && <s className="text-slate-500 whitespace-nowrap">{formatUsd(c.full)}</s>}
                   </div>
 
+                  {offer && (
+                    <div className="rounded-xl border border-amber/30 bg-amber/10 px-4 py-3 text-sm">
+                      <p className="flex items-center gap-2 font-semibold text-amber">
+                        <Gift className="w-4 h-4" aria-hidden="true" />
+                        Christmas &amp; New Year offer
+                      </p>
+                      <ul className="mt-1.5 grid gap-1 text-slate-300">
+                        {([3, 6] as const).map((m) => {
+                          const o = priceFor(pkg, m, true);
+                          return (
+                            <li key={m} className="flex flex-wrap justify-between gap-x-3">
+                              <span>
+                                <b className="text-white">{Math.round(o.discount * 100)}% off</b> when you pay {m} months upfront
+                              </span>
+                              <span className="whitespace-nowrap">
+                                {formatUsd(o.perMonth)}/mo <s className="text-slate-500">{formatUsd(pkg.monthly)}</s>
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <p className="mt-1.5 text-xs text-slate-400">Ends {OFFER_END_LABEL}.</p>
+                    </div>
+                  )}
+
                   <div>
                     <p className="text-sm font-semibold text-success min-h-[21px]">{note.save}</p>
                     <p className="text-xs text-slate-400">{note.detail}</p>
@@ -263,7 +286,7 @@ export const PackagesPageClient = () => {
             <ol className="list-decimal pl-5 grid gap-2 text-slate-300">
               <li>Choose a social media tier for Facebook, Instagram and the rest of Meta.</li>
               <li>Add Search &amp; Website for Google Ads, a new site and SEO.</li>
-              <li>{offer ? `Pick your billing. Paying 6 months ahead takes 30% off everything (offer ends ${OFFER_END_LABEL}).` : 'Pick your billing: monthly, 3 months or 6 months.'}</li>
+              <li>{offer ? `Pick your billing. Paying 3 months ahead takes 10% off and 6 months ahead takes 30% off (offer ends ${OFFER_END_LABEL}).` : 'Pick your billing: monthly, 3 months or 6 months.'}</li>
             </ol>
           </div>
 
@@ -312,7 +335,7 @@ export const PackagesPageClient = () => {
             {items.length > 0 && months > 1 && (
               <p className="text-xs text-slate-400 mt-1.5">
                 Works out to {formatUsd(Math.round((totals.total / months) * 100) / 100)} a month.
-                {offer && months === 3 && items.some((p) => !p.discount3) ? ' Only Starter has a 3-month discount.' : ''}
+
               </p>
             )}
 
