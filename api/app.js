@@ -2,6 +2,7 @@
 const express = require('express');
 const pool = require('./db');
 const { handleCustomRequest } = require('./customRequest');
+const { retryDue } = require('./tawlki');
 
 const app = express();
 app.set('trust proxy', true);
@@ -43,3 +44,6 @@ app.post('/custom-request', wrap(handleCustomRequest));
 app.use((_req, res) => res.status(404).json({ ok: false, error: 'Not found' }));
 
 app.listen(process.env.PORT || 3001);
+
+// Re-send Tawlki handoffs that failed or were queued before Tawlki's API was configured.
+setInterval(() => retryDue().catch((e) => console.error(e)), 5 * 60 * 1000).unref();

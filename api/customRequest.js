@@ -1,5 +1,6 @@
 'use strict';
 const pool = require('./db');
+const { createHandoff, sendHandoff } = require('./tawlki');
 
 // Items a visitor can pick on the "customised package" form. Keep in sync with the site
 // (lib/packages.ts -> customRequestItems).
@@ -53,11 +54,28 @@ async function handleCustomRequest(req, res) {
   if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: 'Please enter a valid email.' });
   if (!items.length && !details) return res.status(400).json({ ok: false, error: 'Pick at least one item or describe what you need.' });
 
-  await pool.execute(
+  // Tawlki is a separate product: we only share the visitor's details with it if they agree.
+  const wantsTawlki = items.includes('tawlki-automation');
+  if (wantsTawlki && b.tawlkiConsent !== true) {
+    return res.status(400).json({ ok: false, error: 'Please tick the box to let us share your details with Tawlki.' });
+  }
+
+  const [saved] = await pool.execute(
     `INSERT INTO custom_requests (full_name, email, phone, company, selected_items, details, preferred_billing_months)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
     [fullName, email, phone, company, JSON.stringify(items), details, months],
   );
+
+  if (wantsTawlki) {
+    // Queue first (never lost), then try to deliver in the background. A Tawlki outage must not fail the visitor's request.
+    const handoffId = await createHandoff({
+      source: 'custom_request',
+      customRequestId: saved.insertId,
+      email, fullName, company, phone,
+    });
+    sendHandoff(handoffId).catch((e) => console.error(e));
+  }
+
   res.status(201).json({ ok: true });
 }
 

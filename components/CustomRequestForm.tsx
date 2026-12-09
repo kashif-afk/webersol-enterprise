@@ -28,6 +28,7 @@ export const CustomRequestForm = () => {
       company: f.get('company'),
       details: f.get('details'),
       billingMonths: f.get('billingMonths') ? Number(f.get('billingMonths')) : undefined,
+      tawlkiConsent: f.get('tawlkiConsent') === 'on',
       website_confirm: f.get('website_confirm'),
       items,
     };
@@ -128,6 +129,16 @@ export const CustomRequestForm = () => {
                 </select>
               </div>
             </div>
+
+            {items.includes('tawlki-automation') && (
+              <label className="flex items-start gap-2.5 text-sm text-slate-300 cursor-pointer rounded-xl bg-surfaceInset border border-slate-700 p-4">
+                <input type="checkbox" name="tawlkiConsent" required className="mt-0.5 h-4 w-4 accent-[var(--color-steel)]" />
+                <span>
+                  Tawlki is a separate Webersol product. I agree that Webersol may share my name, email, phone and
+                  company with Tawlki so it can set up my account.
+                </span>
+              </label>
+            )}
 
             {/* Spam trap: hidden from people, bots tend to fill it. */}
             <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
