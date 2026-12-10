@@ -4,6 +4,7 @@ const pool = require('./db');
 const { handleCustomRequest } = require('./customRequest');
 const { retryDue } = require('./tawlki');
 const internal = require('./internal');
+const tawlkiPull = require('./tawlkiPull');
 
 const app = express();
 app.set('trust proxy', true);
@@ -54,6 +55,9 @@ app.post('/custom-request', wrap(handleCustomRequest));
 
 // Dashboard-only endpoints (server to server, X-Internal-Key). See internal.js.
 app.use('/internal', internal);
+
+// Tawlki partner API: Tawlki pulls the clients who should get a Tawlki account (Bearer TAWLKI_PULL_KEY).
+app.use('/tawlki/v1', tawlkiPull);
 
 app.use((_req, res) => res.status(404).json({ ok: false, error: 'Not found' }));
 
