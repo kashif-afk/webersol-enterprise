@@ -9,6 +9,7 @@ import {
   packages,
   packageFamilies,
   customQuoteItems,
+  TAWLKI,
   priceFor,
   isOfferActive,
   OFFER_END_LABEL,
@@ -351,6 +352,33 @@ export const PackagesPageClient = () => {
       </section>
 
       <CustomRequestForm />
+
+      {/* Tawlki: included in every plan, or on its own for less than going direct */}
+      <section className="px-6 sm:px-8 lg:px-14 pt-16" aria-labelledby="tawlki-heading">
+        <div className="max-w-7xl mx-auto rounded-2xl bg-surface border border-slate-800 p-6 sm:p-8 grid gap-6 lg:grid-cols-[1.4fr_1fr] items-center">
+          <div>
+            <h2 id="tawlki-heading" className="font-display text-2xl sm:text-3xl font-bold mb-3">
+              Tawlki AI replies, included in every plan
+            </h2>
+            <p className="text-slate-400 max-w-2xl">
+              Every package comes with a{' '}
+              <a href={TAWLKI.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Tawlki</a>{' '}
+              Pro account that answers your Facebook and Instagram comments and inbox automatically. We set it up once your
+              first payment is confirmed. You connect your own accounts inside Tawlki.
+            </p>
+          </div>
+          <div className="rounded-xl bg-abyss border border-slate-800 p-5">
+            <p className="text-sm text-slate-400">Only want Tawlki?</p>
+            <p className="font-display text-3xl font-bold mt-1">
+              {formatUsd(TAWLKI.standaloneMonthly)}<span className="text-base font-normal text-slate-400"> / month</span>
+            </p>
+            <p className="text-sm text-slate-400 mt-1">
+              Through Webersol, instead of about {formatUsd(TAWLKI.directMonthly)} a month going direct. Pick &ldquo;Tawlki AI
+              replies &amp; automation&rdquo; in the form above.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <p className="px-6 sm:px-8 lg:px-14 pt-8 pb-16 max-w-7xl mx-auto text-sm text-slate-500">
         Prices in USD. Ad spend is paid by the client directly to Meta or Google.

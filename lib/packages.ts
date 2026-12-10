@@ -111,6 +111,7 @@ export const packages: PricingPackage[] = [
       { text: 'Google Tag Manager & Search Console' },
       { text: 'Monthly performance & SEO reports' },
       { text: 'Dedicated developer & SEO specialist' },
+      { text: 'Tawlki AI replies on FB/IG comments & inbox' },
     ],
   },
 ];
@@ -120,8 +121,20 @@ export const packageItemIds: Record<string, string[]> = {
   starter: ['social-campaigns', 'designed-posts', 'tawlki-automation'],
   growth: ['social-campaigns', 'designed-posts', 'short-videos', 'tawlki-automation'],
   pro: ['social-campaigns', 'designed-posts', 'short-videos', 'tawlki-automation', 'meta-ads-management'],
-  search: ['google-ads-ppc', 'website-development', 'seo', 'landing-pages', 'analytics-reporting'],
+  search: ['google-ads-ppc', 'website-development', 'seo', 'landing-pages', 'analytics-reporting', 'tawlki-automation'],
 };
+
+/**
+ * Tawlki (AI replies & automation). Included in every package: $15/month of each package is Tawlki's Pro-plan
+ * cost. On its own through Webersol it is $15 cost + $5 margin = $20/month, versus about $30 direct from Tawlki.
+ */
+export const TAWLKI = {
+  costMonthly: 15,
+  marginMonthly: 5,
+  standaloneMonthly: 20,
+  directMonthly: 30,
+  url: 'https://tawlki.com',
+} as const;
 
 export const CONTACT_EMAIL = 'info@webersol.com';
 

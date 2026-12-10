@@ -166,7 +166,7 @@ export const BundleRequestForm = ({ items, months, offer }: Props) => {
         <label className="flex items-start gap-2.5 text-sm text-slate-300 cursor-pointer rounded-xl bg-surfaceInset border border-slate-700 p-4">
           <input type="checkbox" name="tawlkiConsent" required className="mt-0.5 h-4 w-4 accent-[var(--color-steel)]" />
           <span>
-            Tawlki is included in this plan and is a separate Webersol product. I agree that Webersol may share my
+            Tawlki is included in this plan and is a separate product. I agree that Webersol may share my
             name, email, phone and company with Tawlki to set up my account when my plan starts.
           </span>
         </label>

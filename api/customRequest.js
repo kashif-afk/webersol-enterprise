@@ -1,6 +1,5 @@
 'use strict';
 const pool = require('./db');
-const { createHandoff, sendHandoff } = require('./tawlki');
 
 // Items a visitor can pick on the "customised package" form. Keep in sync with the site
 // (lib/packages.ts -> customRequestItems).
@@ -65,21 +64,14 @@ async function handleCustomRequest(req, res) {
 
   if (wantsTawlki) details = `${details || ''}\n[Consent given to share details with Tawlki]`.trim();
 
-  const [saved] = await pool.execute(
+  await pool.execute(
     `INSERT INTO custom_requests (full_name, email, phone, company, selected_items, details, preferred_billing_months)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
     [fullName, email, phone, company, JSON.stringify(items), details, months],
   );
 
-  if (wantsTawlki && !isBundle) {
-    // Queue first (never lost), then try to deliver in the background. A Tawlki outage must not fail the visitor's request.
-    const handoffId = await createHandoff({
-      source: 'custom_request',
-      customRequestId: saved.insertId,
-      email, fullName, company, phone,
-    });
-    sendHandoff(handoffId).catch((e) => console.error(e));
-  }
+  // Tawlki is only set up after the payment is confirmed (dashboard -> POST /internal/tawlki-handoff),
+  // not when the form is sent. The consent note above travels with the request to the dashboard.
 
   res.status(201).json({ ok: true });
 }

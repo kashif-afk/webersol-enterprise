@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Webersol website (webersol.com)
 
-## Getting Started
+The public Webersol site, plus its small backend API. The pricing page is https://webersol.com/packages/.
 
-First, run the development server:
+## Parts
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+| Folder | What it is | Runs where |
+|---|---|---|
+| `app/`, `components/`, `lib/` | Next.js 16 site, built as static HTML (`output: 'export'`) | cPanel, `public_html/webersol.com` |
+| `api/` | Node/Express API: `POST /custom-request` (bundle + custom-package forms), Tawlki handoff queue | cPanel "Setup Node.js App" (api.webersol.com) |
+| `db/` | MySQL schema and migrations for the cPanel database `webrsoln_n8n` | cPanel MySQL |
+| `docs/` | `tawlki-integration.md` (spec for the Tawlki developer), `PLAN-2026-12.md` (current plan) | |
+
+Packages, prices and offer dates all live in `lib/packages.ts`. Custom-form item ids must match `api/customRequest.js` `ALLOWED_ITEMS`.
+
+## Run locally
+
+```powershell
+npm install
+npm run dev          # site on http://localhost:3000
+npm run build        # writes the static site to out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+API (needs `api/.env`, copy from `api/.env.example`, never commit it):
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```powershell
+cd api
+npm install
+npm run dev          # http://localhost:3001, GET /health
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
+Push to `main` on GitHub (`kashif-afk/webersol-enterprise`) and deploy from cPanel Git; `.cpanel.yml` copies `out/` into `public_html/webersol.com/`. The API is uploaded separately (cPanel Node.js app, env vars set in cPanel).
 
-To learn more about Next.js, take a look at the following resources:
+## How it connects to the rest of Webersol
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Dashboard** (`D:\webersol gpu\dashboard`, port 8900) and **BD workflows** (n8n on the GPU PC) use the `bd-db` Postgres in Docker. Payments are confirmed there by Kashif (`dash.payment_claims`).
+- **Tawlki**: when a client's plan includes Tawlki, the API queues their details in `tawlki_handoffs` and sends them to Tawlki's API (empty until Tawlki gives us a URL and key). See `docs/tawlki-integration.md`.
+- Plan to link payment confirmation to Tawlki and merge the databases: `docs/PLAN-2026-12.md`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Rules
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Never run anything against the production database, send real emails, or touch payments without Kashif's explicit go. Back up before any DB change.
+- Secrets stay in `.env` files and cPanel env vars only.

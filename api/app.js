@@ -3,6 +3,7 @@ const express = require('express');
 const pool = require('./db');
 const { handleCustomRequest } = require('./customRequest');
 const { retryDue } = require('./tawlki');
+const internal = require('./internal');
 
 const app = express();
 app.set('trust proxy', true);
@@ -50,6 +51,9 @@ const wrap = (fn) => (req, res) =>
   });
 
 app.post('/custom-request', wrap(handleCustomRequest));
+
+// Dashboard-only endpoints (server to server, X-Internal-Key). See internal.js.
+app.use('/internal', internal);
 
 app.use((_req, res) => res.status(404).json({ ok: false, error: 'Not found' }));
 
