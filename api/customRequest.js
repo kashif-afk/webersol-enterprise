@@ -1,5 +1,6 @@
 'use strict';
 const pool = require('./db');
+const { sendRequestNotification } = require('./mailer');
 
 // Items a visitor can pick on the "customised package" form. Keep in sync with the site
 // (lib/packages.ts -> customRequestItems).
@@ -64,7 +65,7 @@ async function handleCustomRequest(req, res) {
 
   if (wantsTawlki) details = `${details || ''}\n[Consent given to share details with Tawlki]`.trim();
 
-  await pool.execute(
+  const [saved] = await pool.execute(
     `INSERT INTO custom_requests (full_name, email, phone, company, selected_items, details, preferred_billing_months)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
     [fullName, email, phone, company, JSON.stringify(items), details, months],
@@ -72,6 +73,10 @@ async function handleCustomRequest(req, res) {
 
   // Tawlki is only set up after the payment is confirmed (dashboard -> POST /internal/tawlki-handoff),
   // not when the form is sent. The consent note above travels with the request to the dashboard.
+
+  // Tell us about it by email. Fire and forget: the request is already saved, so a mail problem must not fail it.
+  sendRequestNotification({ id: saved.insertId, isBundle, fullName, email, phone, company, months, items, details })
+    .catch((err) => console.error('Request notification email failed:', err.code || '', err.message));
 
   res.status(201).json({ ok: true });
 }
