@@ -15,6 +15,8 @@ export type ContentBlock =
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Search-result title (under ~50 characters). The full title stays as the on-page heading. */
+  shortTitle?: string;
   excerpt: string;
   category: BlogCategory;
   categoryLabel: string;
@@ -37,6 +39,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'generative-engine-optimization-technical-seo-2026',
     title: 'How Generative Engine Optimization Changes Technical SEO in 2026',
+    shortTitle: 'How GEO Changes Technical SEO in 2026',
     excerpt:
       'Traditional ranking signals still matter, but AI answer engines now reward structured, entity-rich, machine-readable content just as much as backlinks.',
     category: 'performance-growth',
@@ -78,6 +81,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'programmatic-seo-structured-data-at-scale',
     title: 'Programmatic SEO at Scale: Turning Structured Data Into Thousands of Relevant Pages',
+    shortTitle: 'Programmatic SEO at Scale With Structured Data',
     excerpt:
       'A practical framework for generating high-quality, intent-matched landing pages from structured business data without triggering thin-content penalties.',
     category: 'performance-growth',
@@ -114,6 +118,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'schema-markup-knowledge-graphs-ai-search-visibility',
     title: 'Schema Markup and Knowledge Graphs: The New Foundation of AI Search Visibility',
+    shortTitle: 'Schema Markup & Knowledge Graphs for AI Search',
     excerpt:
       'Why JSON-LD, entity linking, and knowledge-graph alignment are becoming prerequisites for showing up in generative search results, not just nice-to-haves.',
     category: 'performance-growth',
@@ -150,6 +155,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'agentic-ai-enterprise-workflows-worth-automating',
     title: 'Where Agentic AI Actually Pays Off: Five Enterprise Workflows Worth Automating First',
+    shortTitle: 'Agentic AI: Five Enterprise Workflows to Automate',
     excerpt:
       'A field-tested checklist for identifying which manual processes deliver the fastest ROI when handed to autonomous agents.',
     category: 'ai-automation',
@@ -189,6 +195,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'rag-vs-fine-tuning-enterprise-knowledge-systems',
     title: 'RAG vs Fine-Tuning: Choosing the Right Architecture for Enterprise Knowledge Systems',
+    shortTitle: 'RAG vs Fine-Tuning for Enterprise Knowledge',
     excerpt:
       'Breaking down when retrieval-augmented generation beats fine-tuning for grounding LLMs in proprietary enterprise data, and when the two should be combined.',
     category: 'ai-automation',
@@ -230,6 +237,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'sub-second-latency-high-concurrency-platform-builds',
     title: 'Designing for Sub-Second Latency: Lessons From High-Concurrency Platform Builds',
+    shortTitle: 'Sub-Second Latency for High-Concurrency Platforms',
     excerpt:
       'Architectural patterns — caching layers, connection pooling, edge rendering — that keep dashboards fast under real production load.',
     category: 'custom-engineering',
@@ -269,6 +277,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'micro-frontends-nextjs-app-router-in-practice',
     title: 'Micro-Frontends in Practice: When Next.js App Router Architecture Actually Helps',
+    shortTitle: 'Micro-Frontends With the Next.js App Router',
     excerpt:
       'A pragmatic look at when splitting a monolithic frontend into independently deployable modules is worth the added complexity.',
     category: 'custom-engineering',
@@ -306,6 +315,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'immutable-ledger-double-entry-accounting-modern-erp',
     title: 'Building an Immutable Ledger: Why Double-Entry Accounting Still Matters in Modern ERP',
+    shortTitle: 'Immutable Ledgers and Double-Entry in Modern ERP',
     excerpt:
       'How append-only, double-entry data models prevent silent data drift and simplify audit trails in high-volume financial systems.',
     category: 'financial-erp',

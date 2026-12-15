@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
   // Primary SEO title
   title: {
-    default: "Webersol | AI Automation &  Digital Solutions",
+    default: "Webersol | AI Automation & Digital Solutions",
     template: "%s | Webersol",
   },
 

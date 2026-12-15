@@ -13,11 +13,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
 
   return {
-    title: post.title,
+    title: post.shortTitle ?? post.title,
     description: post.excerpt,
     openGraph: {
       type: 'article',
-      title: `${post.title} | Webersol`,
+      title: `${post.shortTitle ?? post.title} | Webersol`,
       description: post.excerpt,
       url: `https://webersol.com/blog/${post.slug}`,
       publishedTime: post.publishedAt,
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${post.title} | Webersol`,
+      title: `${post.shortTitle ?? post.title} | Webersol`,
       description: post.excerpt,
     },
     alternates: {
