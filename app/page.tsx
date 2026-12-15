@@ -6,6 +6,7 @@ import { InteractiveEstimator } from "../components/InteractiveEstimator";
 import { CaseStudyShowcase } from "../components/CaseStudyShowcase";
 import { TrustedCompanies } from "../components/TrustedCompanies";
 import { ContactSection } from "../components/ContactSection";
+import { HomeFaq } from "../components/HomeFaq";
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <InteractiveEstimator />
       <CaseStudyShowcase />
       <TrustedCompanies />
+      <HomeFaq />
       <ContactSection />
     </main>
   );

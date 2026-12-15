@@ -15,6 +15,30 @@ const CLOSING_CTA: Record<BlogPost['category'], { href: string; label: string }>
   'financial-erp': { href: '/#contact', label: 'Talk to Our Engineering Team' },
 };
 
+/** Each blog category matches a service page: link posts to it so readers (and crawlers) reach the money pages. */
+const SERVICE_LINK: Record<BlogPost['category'], { href: string; label: string; blurb: string }> = {
+  'performance-growth': {
+    href: '/services/performance-growth/',
+    label: 'SEO, Performance Marketing & Growth',
+    blurb: 'Want this done for your business? See how we handle SEO, AI search visibility and paid growth.',
+  },
+  'ai-automation': {
+    href: '/services/ai-automation/',
+    label: 'AI Automation, LLM & RAG Systems',
+    blurb: 'Want AI agents running real work in your company? See how we build and ship them.',
+  },
+  'custom-engineering': {
+    href: '/services/custom-engineering/',
+    label: 'Custom Software & Platform Engineering',
+    blurb: 'Need a platform built to scale? See our custom software and cloud engineering service.',
+  },
+  'financial-erp': {
+    href: '/services/financial-erp/',
+    label: 'Financial ERP & Ledger Systems',
+    blurb: 'Need an accurate, audit-ready financial core? See our ERP and ledger engineering service.',
+  },
+};
+
 const renderBlock = (block: ContentBlock, i: number) => {
   switch (block.type) {
     case 'heading':
@@ -99,12 +123,30 @@ export const BlogPostBody = ({ post }: Props) => {
     description: post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
-    author: { '@type': 'Organization', name: post.author.name },
+    author: { '@type': 'Organization', name: post.author.name, url: 'https://webersol.com/' },
+    publisher: { '@id': 'https://webersol.com/#organization' },
+    mainEntityOfPage: `https://webersol.com/blog/${post.slug}/`,
+    image: `https://webersol.com/blog/${post.slug}/opengraph-image`,
+    keywords: post.tags.join(', '),
+    articleSection: post.categoryLabel,
+    inLanguage: 'en',
   };
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://webersol.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://webersol.com/blog/' },
+      { '@type': 'ListItem', position: 3, name: post.title, item: `https://webersol.com/blog/${post.slug}/` },
+    ],
+  };
+  const service = SERVICE_LINK[post.category];
 
   return (
     <main className="min-h-screen bg-obsidian text-white">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
 
       <article className="relative max-w-3xl mx-auto px-6 sm:px-8 lg:px-14 py-24 sm:py-32">
         <Reveal>
@@ -141,6 +183,20 @@ export const BlogPostBody = ({ post }: Props) => {
               {tag}
             </span>
           ))}
+        </Reveal>
+
+        <Reveal className="mb-8">
+          <div className="rounded-xl border border-slate-800 bg-surface p-5">
+            <p className="text-xs font-mono uppercase tracking-widest text-steelBright mb-2">Related service</p>
+            <p className="text-slate-300 text-sm leading-relaxed mb-3">{service.blurb}</p>
+            <Link href={service.href} className="text-sm font-semibold text-white hover:text-steelBright transition-colors">
+              {service.label} &rarr;
+            </Link>
+            <span className="text-slate-600 mx-2">·</span>
+            <Link href="/packages/" className="text-sm text-slate-300 hover:text-steelBright transition-colors">
+              Packages &amp; pricing
+            </Link>
+          </div>
         </Reveal>
 
         <Reveal>

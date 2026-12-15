@@ -7,12 +7,72 @@ export const siteJsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'Organization',
+      // ProfessionalService is a LocalBusiness subtype: lets Google and AI assistants
+      // tie the brand to real offices, a phone number and the services it sells.
+      '@type': ['Organization', 'ProfessionalService'],
       '@id': `${BASE_URL}/#organization`,
       name: 'Webersol',
-      url: BASE_URL,
-      logo: `${BASE_URL}/logo.png`,
+      alternateName: 'Weber IT Solutions',
+      url: `${BASE_URL}/`,
+      logo: { '@type': 'ImageObject', url: `${BASE_URL}/logo.png`, width: 512, height: 512 },
+      image: `${BASE_URL}/logo.png`,
+      description:
+        'Webersol is an AI automation and software engineering company: custom AI agents, LLM and RAG systems, custom software and cloud platforms, financial ERP systems, SEO and performance marketing.',
       email: 'info@webersol.com',
+      telephone: '+1-872-284-3026',
+      priceRange: '$$',
+      address: [
+        {
+          '@type': 'PostalAddress',
+          streetAddress: '105 West 28th Street',
+          addressLocality: 'New York',
+          addressRegion: 'NY',
+          postalCode: '10001',
+          addressCountry: 'US',
+        },
+        {
+          '@type': 'PostalAddress',
+          addressLocality: 'Johar Town, Lahore',
+          addressRegion: 'Punjab',
+          addressCountry: 'PK',
+        },
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: 'info@webersol.com',
+        telephone: '+1-872-284-3026',
+        availableLanguage: ['English'],
+        areaServed: 'Worldwide',
+      },
+      areaServed: 'Worldwide',
+      knowsAbout: [
+        'AI automation',
+        'AI agents',
+        'LLM and RAG systems',
+        'Workflow automation',
+        'Custom software development',
+        'Cloud architecture',
+        'Financial ERP systems',
+        'Search engine optimization',
+        'Generative engine optimization',
+        'Performance marketing',
+        'Social media marketing',
+      ],
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Webersol services',
+        itemListElement: [
+          ['AI Automation, LLM and RAG Systems', '/services/ai-automation/'],
+          ['Custom Software and Platform Engineering', '/services/custom-engineering/'],
+          ['Financial ERP and Ledger Systems', '/services/financial-erp/'],
+          ['SEO, Performance Marketing and Growth', '/services/performance-growth/'],
+          ['Marketing packages', '/packages/'],
+        ].map(([name, path]) => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name, url: `${BASE_URL}${path}` },
+        })),
+      },
       sameAs: [
         'https://www.linkedin.com/company/webersol/',
         'https://www.facebook.com/WeberItSolutions',
@@ -22,8 +82,9 @@ export const siteJsonLd = {
     {
       '@type': 'WebSite',
       '@id': `${BASE_URL}/#website`,
-      url: BASE_URL,
+      url: `${BASE_URL}/`,
       name: 'Webersol',
+      inLanguage: 'en',
       publisher: { '@id': `${BASE_URL}/#organization` },
     },
   ],

@@ -7,7 +7,7 @@ const partners = [
   {
     name: 'Sadaf Amir',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/sadaf-amir.svg"
         alt="Sadaf Amir logo"
         className="h-4 w-auto invert"
@@ -18,7 +18,7 @@ const partners = [
   {
     name: 'Expert Care',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/expert-care.svg"
         alt="Expert Care logo"
         className="h-6 w-auto"
@@ -29,7 +29,7 @@ const partners = [
   {
     name: 'Luxurious Design & Build',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/luxurious-design-build.png"
         alt="Luxurious Design & Build logo"
         className="h-9 w-auto rounded object-contain"
@@ -40,7 +40,7 @@ const partners = [
   {
     name: 'GlamX Beauty',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/glamx-beauty.png"
         alt="GlamX Beauty logo"
         className="h-8 w-auto bg-white rounded p-1 object-contain"
@@ -51,7 +51,7 @@ const partners = [
   {
     name: 'Zee Frozen Cuisine',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/zee-frozen-cuisine.png"
         alt="Zee Frozen Cuisine logo"
         className="h-9 w-auto rounded-full object-contain"
@@ -62,7 +62,7 @@ const partners = [
   {
     name: 'Neon Energies',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/neon-energies.png"
         alt="Neon Energies logo"
         className="h-8 w-auto bg-white rounded p-1 object-contain"
@@ -73,7 +73,7 @@ const partners = [
   {
     name: 'Coarix Leather',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/coarix-leather.png"
         alt="Coarix Leather logo"
         className="h-8 w-auto bg-white rounded p-1 object-contain"
@@ -84,7 +84,7 @@ const partners = [
   {
     name: 'Deewan Foods',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/deewan-foods.png"
         alt="Deewan Foods logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -95,7 +95,7 @@ const partners = [
   {
     name: 'Dar-e-Arqam Schools',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/dar-e-arqam-schools.png"
         alt="Dar-e-Arqam Schools logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -106,7 +106,7 @@ const partners = [
   {
     name: 'Pacific Packagings',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/pacific-packagings.webp"
         alt="Pacific Packagings logo"
         className="h-8 w-auto bg-white rounded p-1 object-contain"
@@ -117,7 +117,7 @@ const partners = [
   {
     name: 'Bloomsford Middle East',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/bloomsford-middle-east.png"
         alt="Bloomsford Middle East logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -128,7 +128,7 @@ const partners = [
   {
     name: "Cakes & Bakes",
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/cakes-and-bakes.jpg"
         alt="Cakes & Bakes logo"
         className="h-8 w-auto rounded object-contain"
@@ -139,7 +139,7 @@ const partners = [
   {
     name: 'Middlebury Dental Center',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/middlebury-dental-center.png"
         alt="Middlebury Dental Center logo"
         className="h-8 w-auto bg-white rounded p-1 object-contain"
@@ -150,7 +150,7 @@ const partners = [
   {
     name: 'National Credit Direct',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/national-credit-direct.png"
         alt="National Credit Direct logo"
         className="h-8 w-auto bg-white rounded p-1 object-contain"
@@ -161,7 +161,7 @@ const partners = [
   {
     name: "P.F. Chang's",
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/pf-changs.png"
         alt="P.F. Chang's logo"
         className="h-6 w-auto rounded object-contain"
@@ -172,7 +172,7 @@ const partners = [
   {
     name: 'Taaq',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/taaq.png"
         alt="Taaq logo"
         className="h-10 w-auto bg-white rounded p-1 object-contain"
@@ -183,7 +183,7 @@ const partners = [
   {
     name: 'Tik Tik Technical Services',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/tik-tik-technical-services.png"
         alt="Tik Tik Technical Services logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -194,7 +194,7 @@ const partners = [
   {
     name: 'Zee Foods',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/zee-foods.png"
         alt="Zee Foods logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -205,7 +205,7 @@ const partners = [
   {
     name: 'Ascott',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/ascott.png"
         alt="Ascott logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -216,7 +216,7 @@ const partners = [
   {
     name: 'Berjaya Hotels & Resorts',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/berjaya-hotels-resorts.png"
         alt="Berjaya Hotels & Resorts logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -227,7 +227,7 @@ const partners = [
   {
     name: 'Millennium Hotels & Resorts',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/millennium-hotels-resorts.png"
         alt="Millennium Hotels & Resorts logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -238,7 +238,7 @@ const partners = [
   {
     name: 'Dorsett Hotels & Resorts',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/dorsett-hotels-resorts.png"
         alt="Dorsett Hotels & Resorts logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -249,7 +249,7 @@ const partners = [
   {
     name: 'Lexis Hotel Group',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/lexis-hotel-group.png"
         alt="Lexis Hotel Group logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -260,7 +260,7 @@ const partners = [
   {
     name: 'Mercure Hotels',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/mercure-hotels.png"
         alt="Mercure Hotels logo"
         className="h-9 w-auto rounded object-contain"
@@ -271,7 +271,7 @@ const partners = [
   {
     name: 'Gypto Pharma',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/gypto-pharma.png"
         alt="Gypto Pharma logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -282,7 +282,7 @@ const partners = [
   {
     name: 'Destinations Connect',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/destinations-connect.png"
         alt="Destinations Connect logo"
         className="h-8 w-auto bg-white rounded p-1 object-contain"
@@ -293,7 +293,7 @@ const partners = [
   {
     name: 'Texas LED Signage',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/texas-led-signage.png"
         alt="Texas LED Signage logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"
@@ -304,7 +304,7 @@ const partners = [
   {
     name: 'Universal Holidays',
     icon: (
-      <img
+      <img loading="lazy" decoding="async"
         src="/logos/universal-holidays.png"
         alt="Universal Holidays logo"
         className="h-9 w-auto bg-white rounded p-1 object-contain"

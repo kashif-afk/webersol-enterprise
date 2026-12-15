@@ -151,9 +151,9 @@ export default function RootLayout({
       >
         <Header />
 
-        <main className="flex-1 w-full relative">
+        <div className="flex-1 w-full relative">
           {children}
-        </main>
+        </div>
 
         <Footer />
 

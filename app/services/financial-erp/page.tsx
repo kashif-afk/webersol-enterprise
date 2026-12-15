@@ -70,7 +70,7 @@ const ORBIT_ITEMS = [
 
 export default function FinancialERPPage() {
   return (
-    <div className="min-h-screen bg-obsidian text-white py-16 px-6 sm:px-8 lg:px-14 selection:bg-steel selection:text-onAccentLight">
+    <main className="min-h-screen bg-obsidian text-white py-16 px-6 sm:px-8 lg:px-14 selection:bg-steel selection:text-onAccentLight">
       <div className="max-w-6xl mx-auto space-y-16">
 
         {/* Back Link */}
@@ -253,6 +253,6 @@ export default function FinancialERPPage() {
         </Reveal>
 
       </div>
-    </div>
+    </main>
   );
 }

@@ -317,7 +317,7 @@ export const ServiceSwitcher = () => {
                     <p className="text-xs font-mono uppercase tracking-[0.2em] text-steelBright">
                       {selectedService.shortTitle}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-400">
                       Enterprise Technology Vertical
                     </p>
                   </div>

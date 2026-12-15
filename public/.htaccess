@@ -1,7 +1,41 @@
+# --- One address for every page: https://webersol.com (no www, no http) ---
+# Search engines treat http://, https://www. and https:// as separate sites;
+# a single 301 target keeps all ranking signals on one URL.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.webersol\.com$ [NC]
+  RewriteRule ^(.*)$ https://webersol.com/$1 [R=301,L]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} ^webersol\.com$ [NC]
+  RewriteRule ^(.*)$ https://webersol.com/$1 [R=301,L]
+</IfModule>
+
+# Real 404 page from the static export
+ErrorDocument 404 /404.html
+
 # Next's static export writes the OG image as an extensionless file;
 # force the correct Content-Type so social-media crawlers accept it.
 <IfModule mod_mime.c>
   <Files "opengraph-image">
     ForceType image/png
   </Files>
+  AddType text/plain .txt
+</IfModule>
+
+# --- Caching ---
+# All .js/.css/.woff2 files on this site come from /_next/static and have a
+# content hash in their name, so they can be cached for a year.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(png|jpe?g|webp|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
 </IfModule>

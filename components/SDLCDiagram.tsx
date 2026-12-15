@@ -280,7 +280,7 @@ export const SDLCDiagram = () => {
                 className="mb-2 h-1 w-8 rounded-full"
                 style={{ backgroundColor: stage.color }}
               />
-              <h4 className="font-display text-sm font-bold text-white">{stage.title}</h4>
+              <h3 className="font-display text-sm font-bold text-white">{stage.title}</h3>
               <ul className="mt-1.5 space-y-1 text-xs text-slate-400">
                 {stage.deliverables.map((d) => (
                   <li key={d}>{d}</li>

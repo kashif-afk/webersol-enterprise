@@ -26,7 +26,13 @@ export const DynamicHero = () => {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const timer = setTimeout(() => {
+    // The 3D scene pulls in three.js (~240 KB compressed) and a WebGL context. Only load it
+    // on desktop-size screens, without Data Saver, and after the page is idle, so phones
+    // (Google's mobile-first index and most visitors) get a fast first paint with the CSS glow.
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!window.matchMedia('(min-width: 1024px)').matches || conn?.saveData) return;
+
+    const check = () => {
       try {
         const canvas = document.createElement('canvas');
         const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
@@ -34,7 +40,12 @@ export const DynamicHero = () => {
       } catch {
         setCanRender3D(false);
       }
-    }, 0);
+    };
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(check, { timeout: 2500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = setTimeout(check, 1200);
     return () => clearTimeout(timer);
   }, []);
 
@@ -92,12 +103,12 @@ export const DynamicHero = () => {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slateGraphite/90 border border-slate-700/80 backdrop-blur-md text-xs font-mono text-steelBright shadow-xl"
             >
               <Sparkles className="w-3.5 h-3.5 text-steelBright animate-pulse" />
-              <span>Architecting Autonomous AI &amp; Enterprise Web Infrastructure.</span>
+              <span>AI Automation · Custom Software · SEO &amp; Growth</span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               className="font-display text-4xl sm:text-6xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.1] drop-shadow-md"
             >
@@ -105,8 +116,8 @@ export const DynamicHero = () => {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              animate={{ y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="max-w-xl mx-auto lg:mx-0 text-slate-300 text-lg sm:text-xl font-normal leading-relaxed drop-shadow"
             >
