@@ -1,11 +1,12 @@
 'use strict';
 const nodemailer = require('nodemailer');
 
-// Notification email for new website requests. Configured only through environment variables:
-//   SMTP_HOST, SMTP_PORT (default 465), SMTP_USER, SMTP_PASSWORD
-//   MAIL_FROM  (default: SMTP_USER)
+// Notification email for new website requests. Configured only through environment variables.
+// Option A (same as public/contact.php, no password): MAIL_TRANSPORT=sendmail  (uses the server's own mail system)
+// Option B: SMTP_HOST, SMTP_PORT (default 465), SMTP_USER, SMTP_PASSWORD
+//   MAIL_FROM  (default: noreply@webersol.com for sendmail, SMTP_USER for SMTP)
 //   NOTIFY_TO  (default: info@webersol.com)
-// If SMTP_HOST / SMTP_USER / SMTP_PASSWORD are missing, nothing is sent and a warning is logged.
+// If neither option is configured, nothing is sent and a warning is logged.
 // A mail failure must never make the visitor's request fail: the request is already saved.
 
 const oneLine = (s) => String(s ?? '').replace(/[\r\n]+/g, ' ').trim();
@@ -13,6 +14,10 @@ const oneLine = (s) => String(s ?? '').replace(/[\r\n]+/g, ' ').trim();
 let transport = null;
 function getTransport() {
   const { SMTP_HOST, SMTP_USER, SMTP_PASSWORD } = process.env;
+  if (process.env.MAIL_TRANSPORT === 'sendmail') {
+    if (!transport) transport = nodemailer.createTransport({ sendmail: true, newline: 'unix', path: process.env.SENDMAIL_PATH || '/usr/sbin/sendmail' });
+    return transport;
+  }
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) return null;
   if (!transport) {
     const port = Number(process.env.SMTP_PORT || 465);
@@ -57,12 +62,12 @@ function buildRequestEmail(r) {
 async function sendRequestNotification(r) {
   const t = getTransport();
   if (!t) {
-    console.warn('Mail not configured (SMTP_HOST / SMTP_USER / SMTP_PASSWORD): notification skipped for request', r.id);
+    console.warn('Mail not configured (set MAIL_TRANSPORT=sendmail, or SMTP_HOST / SMTP_USER / SMTP_PASSWORD): notification skipped for request', r.id);
     return false;
   }
   const { subject, text } = buildRequestEmail(r);
   await t.sendMail({
-    from: process.env.MAIL_FROM || process.env.SMTP_USER,
+    from: process.env.MAIL_FROM || (process.env.MAIL_TRANSPORT === 'sendmail' ? 'noreply@webersol.com' : process.env.SMTP_USER),
     to: process.env.NOTIFY_TO || 'info@webersol.com',
     replyTo: r.email, // already validated: no spaces or line breaks
     subject,
