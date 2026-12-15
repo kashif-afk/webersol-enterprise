@@ -5,6 +5,7 @@ import { Check, Minus, Gift } from 'lucide-react';
 import { Reveal } from './motion/Reveal';
 import { CustomRequestForm } from './CustomRequestForm';
 import { BundleRequestForm } from './BundleRequestForm';
+import { WeberPilotSection } from './WeberPilotSection';
 import {
   packages,
   packageFamilies,
@@ -280,6 +281,8 @@ export const PackagesPageClient = () => {
           </div>
         </div>
       </section>
+
+      <WeberPilotSection />
 
       {/* Bundle builder */}
       <section className="border-y border-slate-800/60 bg-abyss px-6 sm:px-8 lg:px-14 py-16">

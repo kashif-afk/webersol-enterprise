@@ -1,0 +1,8 @@
+{
+  "launchEnds": "2027-02-01T00:00:00+05:00",
+  "plans": [
+    { "id": "Basic", "price": 50, "next": 99, "lines": ["5 new businesses a month", "1 reel for each business", "30 emails a month", "1 kind of business"] },
+    { "id": "Pro", "price": 100, "next": 199, "popular": true, "lines": ["15 new businesses a month", "5 reels for each business", "75 emails a month", "2 kinds of business", "Tawlki included"] },
+    { "id": "Max", "price": 200, "next": 399, "lines": ["20 new businesses every month", "No limit on reels", "100 emails a month", "3 kinds of business", "Tawlki included"] }
+  ]
+}

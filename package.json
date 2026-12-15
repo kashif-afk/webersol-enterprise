@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/weberpilot-prices.mjs",
     "build": "next build",
     "postbuild": "node scripts/fix-prefetch.mjs",
     "start": "next start",

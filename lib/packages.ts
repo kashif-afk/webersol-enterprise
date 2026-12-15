@@ -1,3 +1,4 @@
+import weberpilot from './weberpilot.json';
 export type PackageFamily = 'social' | 'search';
 export type BillingPeriod = 1 | 3 | 6;
 
@@ -135,6 +136,18 @@ export const TAWLKI = {
   directMonthly: 30,
   url: 'https://tawlki.com',
 } as const;
+
+/**
+ * WeberPilot, the AI dashboard product. Plans and prices: lib/weberpilot.json (also used by the static page
+ * public/weberpilot/index.html). `price` is the launch price, `next` the price from `launchEnds`.
+ * The same plans are in webersol-admin (server/sql/008_weberpilot_plans.sql), which enforces the limits.
+ */
+export const WEBERPILOT = { ...weberpilot, sixMonthDiscount: 0.2 } as {
+  launchEnds: string;
+  sixMonthDiscount: number;
+  plans: { id: string; price: number; next: number; popular?: boolean; lines: string[] }[];
+};
+export const isWeberPilotLaunch = (now: Date = new Date()): boolean => now.getTime() < Date.parse(WEBERPILOT.launchEnds);
 
 export const CONTACT_EMAIL = 'info@webersol.com';
 

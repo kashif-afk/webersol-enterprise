@@ -13,6 +13,9 @@ The public Webersol site, plus its small backend API. The pricing page is https:
 
 Packages, prices and offer dates all live in `lib/packages.ts`. Custom-form item ids must match `api/customRequest.js` `ALLOWED_ITEMS`.
 
+WeberPilot: the product page is plain HTML in `public/weberpilot/index.html` (webersol.com/weberpilot/). Its plans and prices live in `lib/weberpilot.json`, together with the section on the Packages page; `npm run build` copies them to `public/weberpilot/prices.js`.
+Payments: `paddle/README.md`. Until `public/weberpilot/paddle-config.js` exists, the order form sends requests by WhatsApp or email.
+
 ## Run locally
 
 ```powershell
