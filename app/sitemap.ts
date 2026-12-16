@@ -9,7 +9,7 @@ const STATIC_ROUTES = [
   '',
   '/marketing',
   '/packages',
-  '/weberpilot',
+  '/weberpilot/',
   '/blog',
   '/about',
   '/careers',
